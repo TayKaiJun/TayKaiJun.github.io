@@ -1,3 +1,5 @@
+import { useEffect, useState } from "react";
+
 const Arrow = () => <span aria-hidden="true">↗</span>;
 
 const work = [
@@ -7,7 +9,7 @@ const work = [
     company: "Arista Networks",
     detail:
       "Building the systems behind resilient data-center networks—from EVPN multihoming and VXLAN to the tools engineers use to understand live hardware.",
-    tags: ["C++", "Networking", "Distributed systems"],
+    tags: ["Python", "C++", "Networking", "Distributed systems"],
   },
   {
     years: "2023",
@@ -63,9 +65,35 @@ const projects = [
 ];
 
 export default function App() {
+  const [isScrolled, setIsScrolled] = useState(false);
+  const [navTone, setNavTone] = useState("paper");
+
+  useEffect(() => {
+    const updateNav = () => {
+      setIsScrolled(window.scrollY > 24);
+
+      const sectionAtNav = Array.from(
+        document.querySelectorAll<HTMLElement>("[data-nav-tone]"),
+      ).find((section) => {
+        const bounds = section.getBoundingClientRect();
+        return bounds.top <= 42 && bounds.bottom > 42;
+      });
+
+      setNavTone(sectionAtNav?.dataset.navTone ?? "paper");
+    };
+
+    updateNav();
+    window.addEventListener("scroll", updateNav, { passive: true });
+    window.addEventListener("resize", updateNav);
+    return () => {
+      window.removeEventListener("scroll", updateNav);
+      window.removeEventListener("resize", updateNav);
+    };
+  }, []);
+
   return (
     <main>
-      <nav className="nav" aria-label="Main navigation">
+      <nav className={`nav tone-${navTone}${isScrolled ? " scrolled" : ""}`} aria-label="Main navigation">
         <a className="mark" href="#top" aria-label="Kai Jun Tay, home">KJ<span>.</span></a>
         <div className="navlinks">
           <a href="#work">Work</a>
@@ -75,13 +103,14 @@ export default function App() {
         <a className="say-hi" href="mailto:tay.kjun@gmail.com">Say hello <Arrow /></a>
       </nav>
 
-      <header className="hero" id="top">
+      <header className="hero" id="top" data-nav-tone="paper">
         <div className="eyebrow"><span className="pulse" /> Systems engineer · builder · curious human</div>
         <h1>I like figuring out<br />how things <em>really</em> work.</h1>
         <div className="hero-bottom">
           <p>
-            I’m <strong>Kai Jun</strong>, a systems software engineer from Singapore, working close
-            to the metal—and usually building, cooking, getting outside, or taking something apart after hours.
+            I’m <strong>Kai Jun</strong>, a systems software engineer from Singapore, based in
+            Princeton, NJ, working close to the metal—and usually building, cooking, getting outside,
+            or taking something apart after hours.
           </p>
           <a className="round-link" href="#after-hours" aria-label="See what I make after hours">↓</a>
         </div>
@@ -90,7 +119,7 @@ export default function App() {
         </div>
       </header>
 
-      <section className="work section" id="work">
+      <section className="work section" id="work" data-nav-tone="light">
         <div className="section-head">
           <p className="kicker">SELECTED EXPERIENCE</p>
           <h2>Building reliable systems<br />from packet to product.</h2>
@@ -113,7 +142,7 @@ export default function App() {
         <a className="text-link" href={`${import.meta.env.BASE_URL}Resume.pdf`}>The full, one-page version <Arrow /></a>
       </section>
 
-      <section className="after section" id="after-hours">
+      <section className="after section" id="after-hours" data-nav-tone="dark">
         <div className="section-head split">
           <div>
             <p className="kicker light">OFF THE CLOCK</p>
@@ -140,13 +169,13 @@ export default function App() {
         </div>
       </section>
 
-      <section className="about section" id="about">
+      <section className="about section" id="about" data-nav-tone="paper">
         <p className="kicker">A LITTLE CONTEXT</p>
         <div className="about-grid">
           <h2>Engineer by training.<br /><em>Tinkerer</em> by default.</h2>
           <div className="about-copy">
             <p>I’m a UCLA computer engineering grad, now working on the software that moves packets through modern data centers.</p>
-            <p>I’m drawn to problems with a physical reality underneath them: a chip, a robot, an engine, a pan that’s a few degrees too hot. I care about the details, but always in service of making the whole thing work better.</p>
+            <p>I’m drawn to problems with a physical reality underneath them: a chip, a robot, an engine, a wok that’s a few degrees too hot. I care about the details, but always in service of making the whole thing work better.</p>
             <div className="facts">
               <div><span>BASED IN</span><strong>Princeton, New Jersey</strong></div>
               <div><span>CURRENTLY LEARNING</span><strong>Agentic Workflow</strong></div>
@@ -156,13 +185,20 @@ export default function App() {
         </div>
       </section>
 
-      <footer>
+      <footer data-nav-tone="orange">
         <p className="kicker light">LET’S CONNECT</p>
         <h2>Have an interesting problem<br />or a good food recommendation?</h2>
-        <a className="footer-mail" href="mailto:tay.kjun@gmail.com">tay.kjun@gmail.com <Arrow /></a>
+        <div className="footer-contacts">
+          <a className="footer-contact primary" href="https://www.linkedin.com/in/kaijun-tay/" target="_blank" rel="noreferrer">
+            <span>Connect on LinkedIn</span> <Arrow />
+          </a>
+          <a className="footer-contact secondary" href="mailto:tay.kjun@gmail.com">
+            <span>tay.kjun@gmail.com</span> <Arrow />
+          </a>
+        </div>
         <div className="footer-bottom">
           <p>© 2026 Kai Jun Tay</p>
-          <div><a href="https://www.linkedin.com/in/kaijun-tay/">LinkedIn</a><a href="https://github.com/TayKaiJun">GitHub</a></div>
+          <div><a href="https://github.com/TayKaiJun">GitHub</a></div>
           <a href="#top">Back to top ↑</a>
         </div>
       </footer>
