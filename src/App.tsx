@@ -52,9 +52,17 @@ const projects = [
     note: "Add a GitHub project",
     visual: "code",
   },
+  {
+    number: "04",
+    kind: "SPORTS & OUTDOORS",
+    title: "Outside is the point",
+    copy: "Badminton, climbing, table tennis, pickleball, and soccer—plus any excuse to hike, ski, snowboard, or spend the day outdoors.",
+    note: "Courts · crags · trails · snow",
+    visual: "outdoors",
+  },
 ];
 
-export default function Home() {
+export default function App() {
   return (
     <main>
       <nav className="nav" aria-label="Main navigation">
@@ -72,8 +80,8 @@ export default function Home() {
         <h1>I like figuring out<br />how things <em>really</em> work.</h1>
         <div className="hero-bottom">
           <p>
-            I’m <strong>Kai Jun</strong>, a systems software engineer working close to the metal—
-            and usually building, cooking, or taking something apart after hours.
+            I’m <strong>Kai Jun</strong>, a systems software engineer from Singapore, working close
+            to the metal—and usually building, cooking, getting outside, or taking something apart after hours.
           </p>
           <a className="round-link" href="#after-hours" aria-label="See what I make after hours">↓</a>
         </div>
@@ -102,7 +110,7 @@ export default function Home() {
             </article>
           ))}
         </div>
-        <a className="text-link" href="/Resume.pdf">The full, one-page version <Arrow /></a>
+        <a className="text-link" href={`${import.meta.env.BASE_URL}Resume.pdf`}>The full, one-page version <Arrow /></a>
       </section>
 
       <section className="after section" id="after-hours">
@@ -121,6 +129,7 @@ export default function Home() {
                 {project.visual === "car" && <div className="car-shape"><i /><i /></div>}
                 {project.visual === "food" && <div className="plate"><i /><b /><span /></div>}
                 {project.visual === "code" && <div className="terminal"><span>~/weekends</span><code>make something useful_</code></div>}
+                {project.visual === "outdoors" && <div className="landscape"><span /><i /><b /></div>}
               </div>
               <div className="project-meta"><span>{project.number}</span><p>{project.kind}</p></div>
               <h3>{project.title}</h3>
@@ -139,9 +148,9 @@ export default function Home() {
             <p>I’m a UCLA computer engineering grad, now working on the software that moves packets through modern data centers.</p>
             <p>I’m drawn to problems with a physical reality underneath them: a chip, a robot, an engine, a pan that’s a few degrees too hot. I care about the details, but always in service of making the whole thing work better.</p>
             <div className="facts">
-              <div><span>BASED IN</span><strong>Nashua, NH</strong></div>
-              <div><span>CURRENTLY LEARNING</span><strong>Add yours here</strong></div>
-              <div><span>ALWAYS UP FOR</span><strong>Cars · food · good systems</strong></div>
+              <div><span>BASED IN</span><strong>Princeton, New Jersey</strong></div>
+              <div><span>CURRENTLY LEARNING</span><strong>Agentic Workflow</strong></div>
+              <div><span>ALWAYS UP FOR</span><strong>Cars · food · sports · the outdoors</strong></div>
             </div>
           </div>
         </div>
