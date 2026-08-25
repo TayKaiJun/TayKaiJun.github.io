@@ -1,43 +1,24 @@
-# Kai Jun Tay — Personal Portfolio
+# Kai Jun Tay
 
-A one-page portfolio for my systems engineering work, car projects, cooking,
-and side projects. Built with React, TypeScript, and Vite; deployed with GitHub
-Pages.
+My personal corner of the internet: a portfolio of the systems I build, the
+problems I enjoy untangling, and the things that keep me curious away from a
+keyboard.
 
-## Local development
+I’m a systems software engineer from Singapore, now based in Princeton, New
+Jersey. My work sits close to networking hardware and distributed systems,
+where I focus on making complex infrastructure reliable, understandable, and
+easier to debug.
 
-Requires Node.js 20 or newer.
+Beyond engineering, this site is a home for my car projects, dishes from the
+kitchen, software experiments, and time spent playing sports or outdoors—from
+badminton and climbing to hiking and snowboarding.
 
-```bash
-npm install
-npm run dev
-```
+## Built with
 
-Open the local URL printed by Vite. Changes under `src/` refresh automatically.
+React, TypeScript, and Vite. Hosted on GitHub Pages.
 
-## Production build
+## Links
 
-```bash
-npm run build
-npm run preview
-```
-
-The static site is generated in `dist/`.
-
-## Editing the portfolio
-
-- Update experience and interest cards in `src/App.tsx`.
-- Update colors, layout, and responsive behavior in `src/styles.css`.
-- Put photos and downloadable files in `public/`.
-- Update the browser title and search description in `index.html`.
-
-## Deploying with GitHub Pages
-
-1. Push the repository to GitHub using `main` as the default branch.
-2. Open **Settings → Pages** in the GitHub repository.
-3. Under **Build and deployment**, select **GitHub Actions** as the source.
-4. Push a commit to `main`, or run the workflow manually from the **Actions** tab.
-
-The included workflow builds and publishes the site automatically. It supports
-both a repository site (`username.github.io/repository`) and a user site
-(`username.github.io`).
+- [Portfolio](https://taykaijun.github.io/)
+- [LinkedIn](https://www.linkedin.com/in/kaijun-tay/)
+- [GitHub](https://github.com/TayKaiJun)
